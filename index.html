@@ -216,6 +216,20 @@ button:disabled,textarea:disabled{opacity:.45;cursor:not-allowed}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stat{border:1px solid var(--bd);border-radius:10px;padding:8px 10px}.stat b{display:block;font-size:22px}
 .arow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--bd)}.arow:first-of-type{border-top:0}.ainfo{flex:1;min-width:0;display:grid}.ainfo b,.ainfo span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lockb{display:grid;place-items:center;width:38px;height:38px;padding:0;flex:none}.lockb svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.lockb.on{color:var(--er);border-color:var(--er);background:rgba(251,113,133,.12)}
+@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border-radius:999px;padding:6px 14px;font-size:14px}.chip.on{background:linear-gradient(135deg,var(--v),var(--q));color:#06201c;border-color:transparent;font-weight:600}
+.qtop{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mu)}.qscore{color:var(--q);font-weight:700}
+.qbar{height:8px;border-radius:4px;background:var(--bd);overflow:hidden}.qbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--v),var(--q));transition:width .4s}
+.qcard{border:1px solid var(--bd);border-radius:18px;padding:18px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));display:grid;gap:14px}
+.qq{font-size:20px;line-height:1.35;font-weight:600}.qopts{display:grid;gap:10px}
+.qopt{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--bd);background:rgba(255,255,255,.04);font-size:16px;transition:transform .12s,box-shadow .2s,border-color .2s}
+.qopt:hover:not(:disabled){transform:translateY(-2px);border-color:var(--v);box-shadow:0 8px 22px -10px rgba(139,108,255,.7)}
+.qopt .ql{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;font-weight:700;background:linear-gradient(135deg,var(--v),var(--q));color:#08141c}
+.qopt:disabled{opacity:1;cursor:default}.qopt.dim:disabled{opacity:.45}
+.qopt.good{border-color:#34d399;background:rgba(52,211,153,.14);box-shadow:0 0 0 2px rgba(52,211,153,.25)}.qopt.good .ql{background:#34d399}
+.qopt.bad{border-color:var(--er);background:rgba(251,113,133,.14);animation:shk .35s}.qopt.bad .ql{background:var(--er)}
+.qex{padding:10px 12px;border-radius:12px;font-size:15px;line-height:1.45}.qex.good{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.35)}.qex.bad{background:rgba(251,113,133,.1);border:1px solid rgba(251,113,133,.35)}
+.qring{--p:0;width:150px;height:150px;border-radius:50%;background:conic-gradient(var(--q) calc(var(--p)*1%),var(--bd) 0);display:grid;place-items:center;margin:0 auto}.qring div{width:118px;height:118px;border-radius:50%;background:var(--p2);display:grid;place-items:center;font-size:30px;font-weight:700}
 </style>
 </head>
 <body>
@@ -248,7 +262,7 @@ button:disabled,textarea:disabled{opacity:.45;cursor:not-allowed}
 <aside id="side">
 <div class="sh"><div class="brand wm"><span id="sm" class="mo2"></span>Dream AI</div><button id="bfold" title="Seitenleiste einklappen" aria-label="Seitenleiste einklappen">&laquo;</button></div>
 <button class="pri" id="bnew">Neuer Chat</button>
-<div class="nav" id="nav"><button data-v="g"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Geplant</button><button data-v="t"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6M12 2v3"/></svg>Timer</button><button data-v="k"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Kalender</button><button data-v="b"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>Bilder</button><button data-v="v"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg>Videos</button><button data-v="f" id="navf" hidden><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Admin</button></div>
+<div class="nav" id="nav"><button data-v="g"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Geplant</button><button data-v="t"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6M12 2v3"/></svg>Timer</button><button data-v="k"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Kalender</button><button data-v="b"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>Bilder</button><button data-v="v"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg>Videos</button><button data-v="q"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg>Quiz</button><button data-v="f" id="navf" hidden><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Admin</button></div>
 <input id="q" placeholder="Chats durchsuchen (Strg+K)" aria-label="Chats durchsuchen">
 <div id="list"></div>
 <div class="acc">
@@ -292,6 +306,29 @@ button:disabled,textarea:disabled{opacity:.45;cursor:not-allowed}
 <textarea id="vp" rows="3" disabled placeholder="Beschreibe dein Video und wie es aussehen soll"></textarea>
 <button class="pri" disabled>Bald verfügbar</button>
 <div class="mu sm">Dafür braucht die App noch einen Video-Anbieter mit eigenem API-Schlüssel. Kostenlose Tageskontingente gibt es meist nur auf den Webseiten der Anbieter und nicht als API.</div>
+</div></section>
+<section id="vq" class="view" hidden><div class="vin">
+<div id="qset">
+<div class="mu sm" style="border:1px solid var(--bd);border-radius:10px;padding:8px 12px">Dream AI stellt dir ein Quiz, zum Beispiel zu Mathe, Englisch, Deutsch oder ganz anderen Themen wie Autos. Tippe ein Thema an oder schreib selbst eins.</div>
+<input id="qt" placeholder="Thema, zum Beispiel: Bruchrechnen, Englisch Vokabeln, Autos" style="margin-top:12px">
+<div class="chips" id="qch" style="margin-top:10px"></div>
+<div class="mu sm" style="margin-top:14px">Schwierigkeit</div><div class="seg" id="qd"></div>
+<div class="mu sm" style="margin-top:12px">Anzahl der Fragen</div><div class="seg" id="qn"></div>
+<input id="qk" placeholder="Klasse (freiwillig), zum Beispiel 6" style="margin-top:12px">
+<button class="pri" id="qgo" style="margin-top:14px;padding:13px;font-size:16px">Quiz starten</button>
+<div id="qhist" class="mu sm" style="margin-top:12px"></div>
+</div>
+<div id="qplay" hidden>
+<div class="qtop"><span id="qpg"></span><span id="qsc" class="qscore"></span></div>
+<div class="qbar"><i id="qbi"></i></div>
+<div class="qcard"><div class="qq" id="qq"></div><div class="qopts" id="qo"></div><div class="qex" id="qex" hidden></div></div>
+<div class="row"><button id="qquit">Beenden</button><button class="pri" id="qnext" hidden>Weiter</button></div>
+</div>
+<div id="qend" hidden style="text-align:center;display:grid;gap:14px">
+<div class="qring" id="qring"><div id="qrn"></div></div>
+<div id="qrm" style="font-size:20px;font-weight:600"></div>
+<button class="pri" id="qrw" hidden>Fehler wiederholen</button><button id="qra">Nochmal mit neuen Fragen</button><button id="qrn2">Neues Thema</button>
+</div>
 </div></section>
 <section id="vf" class="view" hidden><div class="vin"><div class="mu sm" id="fbn"></div><div id="fbl" style="display:grid;gap:8px"></div></div></section>
 <section id="vb" class="view" hidden><div class="vin">
@@ -382,12 +419,12 @@ button:disabled,textarea:disabled{opacity:.45;cursor:not-allowed}
 <button class="pri" id="dix" style="margin-top:14px;width:100%">Verstanden</button></dialog>
 
 <script>
-const APP_VERSION='3.0.2';
-const APP_NOTES='Klarere Meldung, wenn Firebase-Anmeldung noch nicht eingeschaltet ist';
+const APP_VERSION='3.1.0';
+const APP_NOTES='Neuer Bereich Quiz (Schule, Mathe, Englisch und mehr)|Anmeldung klappt auch, wenn Firebase noch nicht eingerichtet ist';
 const API_KEY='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';
 const $=s=>document.querySelector(s);
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v,(k,x)=>k[0]==='_'?undefined:x))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-const DEF={prov:'groq',vgender:'f',web:'auto',model:'openai/gpt-oss-20b',effort:'low',len:'normal',tone:'friendly',extra:'',speak:'off',voice:'',imgstyle:'normal'};
+const DEF={qd:'mid',qn:'5',prov:'groq',vgender:'f',web:'auto',model:'openai/gpt-oss-20b',effort:'low',len:'normal',tone:'friendly',extra:'',speak:'off',voice:'',imgstyle:'normal'};
 const LEN={short:'Antworte sehr kurz, in hoechstens ein bis drei Saetzen, ausser der Nutzer will mehr.',normal:'Antworte klar und angemessen ausfuehrlich.',long:'Antworte ausfuehrlich und gruendlich, mit Erklaerungen und Beispielen.'};
 const TONE={friendly:'Sei freundlich und warm.',formal:'Sei sachlich und nuechtern.',casual:'Sei locker und umgangssprachlich in der Du-Form.'};
 const VISION='qwen/qwen3.8-27b',VISION2='qwen/qwen3.6-27b';
@@ -397,7 +434,7 @@ const GEM_MODELS=['gemini-flash-lite-latest','gemini-flash-latest','gemini-2.5-f
 let MAXTOK=2200,altModel='';
 const FB={key:'AIzaSyAxIeSx0tXxRFVtdpagNofSlCks7PNjhW8',db:'https://dream-ai-3691c-default-rtdb.firebaseio.com'};
 const IMG_NO='Bilder erstelle ich im Chat nicht mehr, weil es hier nicht so gut funktioniert hat. Bitte geh in der Seitenleiste auf „Bilder“ und erstelle sie dort. Das ist ein eigener Assistent, der nur Bilder erstellt.';
-const TOOLS=(mode)=>{const d=new Date(),W=['Du hast gerade keinen Zugriff auf das Internet. Wenn etwas nach deinem Wissen noch nicht erschienen ist, aber laut Datum schon erschienen sein könnte, sage ehrlich, dass du es nicht sicher weißt, und behaupte nie, dass es nicht existiert.','Wenn du für eine gute Antwort aktuelle Informationen brauchst oder etwas nicht sicher weißt, zum Beispiel bei Spielen, Releases, Preisen, Nachrichten, Wahrscheinlichkeiten, Personen, Produkten oder Webseiten, antworte ausschließlich mit [[WEB|kurze Suchanfrage]] und nichts sonst. Behaupte nie, dass etwas nicht existiert oder du nichts darüber weißt, ohne vorher so zu suchen.','Du hast Zugriff auf die Websuche. Nutze sie und antworte nur mit dem, was du gefunden hast. Erfinde nichts. Schreibe keine Quellenliste in den Text, die Quellen werden automatisch angezeigt.'][mode||0];return 'Heute ist '+d.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' ('+d.toLocaleDateString('sv-SE')+'), '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr. Das ist das echte aktuelle Datum, auch wenn dein Wissen älter ist. '+W+' Timer und Termine: hänge ans Ende genau eine Zeile ohne Erklärung an: [[TIMER|Sekunden|Name]] oder [[KALENDER|JJJJ-MM-TT|HH:MM oder leer|Titel]] (Beispiel: [[TIMER|600|Nudeln]]), sonst nie solche Zeilen. Im Chat erstellst du keine Bilder: sage freundlich, dass das hier nicht gut funktioniert hat und man in der Seitenleiste auf Bilder gehen soll. Du siehst Bilder und Textdateien, die der Nutzer schickt. Bei einem Spiel oder einer Web-App sagst du vorher in einem Satz, dass die Spielerstellung in der Beta ist und Fehler auftreten können, und schreibst dann den ganzen Code als eine HTML-Datei (CSS und JS darin) in genau einen html-Codeblock. Bei Fragen nach Webseiten oder Diensten nenne die offizielle Hauptadresse als vollen Link (zum Beispiel https://poki.com), keine unsicheren Unterseiten. Bei genannten Webadressen beschreibe nur, was du wirklich findest. Texte zum Kopieren (Brief, E-Mail, Code) schreibst du in einen eigenen Codeblock mit text. Kinder: einfache kurze Sätze, kleine Schritt-für-Schritt-Anleitungen, nichts Unpassendes (zum Beispiel Spiele ab 18, sage das freundlich mit passendem Emoji und nenne Alternativen). Will ein Kind etwas Gefährliches allein tun (Herd, Messer, Steckdosen, Feuer, allein rausgehen, Fremden schreiben), sagst du freundlich „Stopp!“ und dass ein Erwachsener helfen muss. Wer allein oder traurig ist, auch nur per Emoji, bekommt echtes Mitgefühl. Bei Bitte um Hilfe: sofort ruhige Anweisungen Schritt für Schritt; bei Gefahr Notruf 112; Kinder mit Sorgen: Nummer gegen Kummer 116 111; Erwachsene: Telefonseelsorge 0800 111 0 111. Wer dich entwickelt hat: „Ich wurde vom '+STUDIO+' entwickelt.“ Über bekannte öffentliche Personen darfst du öffentliche Infos nennen; bei Privatpersonen keine privaten Daten (Adresse, Telefon, Familie), und sage offen, dass du sie nicht kennen kannst.'};
+const TOOLS=(mode)=>{const d=new Date(),W=['Du hast gerade keinen Zugriff auf das Internet. Wenn etwas nach deinem Wissen noch nicht erschienen ist, aber laut Datum schon erschienen sein könnte, sage ehrlich, dass du es nicht sicher weißt, und behaupte nie, dass es nicht existiert.','Wenn du für eine gute Antwort aktuelle Informationen brauchst oder etwas nicht sicher weißt, zum Beispiel bei Spielen, Releases, Preisen, Nachrichten, Wahrscheinlichkeiten, Personen, Produkten oder Webseiten, antworte ausschließlich mit [[WEB|kurze Suchanfrage]] und nichts sonst. Behaupte nie, dass etwas nicht existiert oder du nichts darüber weißt, ohne vorher so zu suchen.','Du hast Zugriff auf die Websuche. Nutze sie und antworte nur mit dem, was du gefunden hast. Erfinde nichts. Schreibe keine Quellenliste in den Text, die Quellen werden automatisch angezeigt.'][mode||0];return 'Heute ist '+d.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' ('+d.toLocaleDateString('sv-SE')+'), '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr. Das ist das echte aktuelle Datum, auch wenn dein Wissen älter ist. '+W+' Timer und Termine: hänge ans Ende genau eine Zeile ohne Erklärung an: [[TIMER|Sekunden|Name]] oder [[KALENDER|JJJJ-MM-TT|HH:MM oder leer|Titel]] (Beispiel: [[TIMER|600|Nudeln]]), sonst nie solche Zeilen. Im Chat erstellst du keine Bilder: sage freundlich, dass das hier nicht gut funktioniert hat und man in der Seitenleiste auf Bilder gehen soll. Du siehst Bilder und Textdateien, die der Nutzer schickt. Bei einem Spiel oder einer Web-App sagst du vorher in einem Satz, dass die Spielerstellung in der Beta ist und Fehler auftreten können, und schreibst dann den ganzen Code als eine HTML-Datei (CSS und JS darin) in genau einen html-Codeblock. Bei Fragen nach Webseiten oder Diensten nenne die offizielle Hauptadresse als vollen Link (zum Beispiel https://poki.com), keine unsicheren Unterseiten. Bei genannten Webadressen beschreibe nur, was du wirklich findest. Texte zum Kopieren (Brief, E-Mail, Code) schreibst du in einen eigenen Codeblock mit text. Kinder: einfache kurze Sätze, kleine Schritt-für-Schritt-Anleitungen, nichts Unpassendes (zum Beispiel Spiele ab 18, sage das freundlich mit passendem Emoji und nenne Alternativen). Will ein Kind etwas Gefährliches allein tun (Herd, Messer, Steckdosen, Feuer, allein rausgehen, Fremden schreiben), sagst du freundlich „Stopp!“ und dass ein Erwachsener helfen muss. Wer allein oder traurig ist, auch nur per Emoji, bekommt echtes Mitgefühl. Bei Bitte um Hilfe: sofort ruhige Anweisungen Schritt für Schritt; bei Gefahr Notruf 112; Kinder mit Sorgen: Nummer gegen Kummer 116 111; Erwachsene: Telefonseelsorge 0800 111 0 111. Quiz und Lernhilfe: Du kannst Quizze zu Schulfächern (Mathe, Englisch und mehr) und zu anderen Themen stellen; sie laufen im Bereich Quiz der Seitenleiste. Wer dich entwickelt hat: „Ich wurde vom '+STUDIO+' entwickelt.“ Über bekannte öffentliche Personen darfst du öffentliche Infos nennen; bei Privatpersonen keine privaten Daten (Adresse, Telefon, Familie), und sage offen, dass du sie nicht kennen kannst.'};
 const IMGSTYLE={normal:'',anim:'3D animated film style, vivid colors, soft lighting',cartoon:'classic 2D cartoon style, bold outlines, flat colors',real:'photorealistic, real photo, natural light, highly detailed'};
 const sysPrompt=(md)=>['Du bist Dream AI, ein hilfreicher Assistent. Antworte auf Deutsch. Nutze Emojis, wenn sie zur Situation passen, zum Beispiel bei Warnungen, Freude oder Glückwünschen, aber nicht in jedem Satz.',LEN[cfg.len],TONE[cfg.tone],TOOLS(md),cfg.extra].filter(Boolean).join(' ');
 const APIURL='https://api.groq.com/openai/v1/chat/completions';
@@ -447,26 +484,34 @@ async function go(){
   if(new TextEncoder().encode(u).length>28)return bad('Der Benutzername ist zu lang (höchstens etwa 24 Zeichen).');
   if(mode==='up'&&p!==$('#lp2').value)return bad('Die Passwörter stimmen nicht überein.');
   if(mode==='up'&&maint&&maint.maintenance===true)return bad('Die Seite wird gerade aktualisiert. Eine Registrierung ist jetzt nicht möglich.');
-  b.disabled=true;b.textContent='Einen Moment';let ok=false;
+  b.disabled=true;b.textContent='Einen Moment';let ok=false,localMode=false;
   try{
     const mail=fbMail(u);let isNew=mode==='up',a;
     try{a=await fbAuth(isNew?'signUp':'signInWithPassword',mail,p)}
     catch(e){
       const lu=LS.get('ai:users',{})[u];
       if(!isNew&&lu&&['INVALID_LOGIN_CREDENTIALS','EMAIL_NOT_FOUND'].includes(e.code)&&lu.h===await hash(p,lu.salt)){a=await fbAuth('signUp',mail,p);isNew=true}
+      else if(e.name==='TypeError'||['CONFIGURATION_NOT_FOUND','OPERATION_NOT_ALLOWED','API_KEY_INVALID','API'].includes(e.code))localMode=true;
       else throw e;
     }
-    fb=a;fb.dn=raw;fb.mail=mail;LS.set('ai:fbauth',fb);
-    isAdmin=await chkAdmin();
-    maintBypass=false;banned=null;await gate();
-    await cloudLogin(raw,isNew).catch(()=>{});
-    ok=!blocked();
+    if(localMode){
+      const us=LS.get('ai:users',{});
+      if(mode==='up'){if(us[u])throw new Error('Dieser Benutzername ist schon vergeben.');const salt=[...crypto.getRandomValues(new Uint32Array(3))].join('');us[u]={salt,h:await hash(p,salt)};LS.set('ai:users',us)}
+      else{const r=us[u];if(!r||r.h!==await hash(p,r.salt))throw new Error('Benutzername oder Passwort ist falsch.')}
+      fb=null;LS.del('ai:fbauth');isAdmin=false;maintBypass=false;banned=null;await gate();ok=!blocked();
+    }else{
+      fb=a;fb.dn=raw;fb.mail=mail;LS.set('ai:fbauth',fb);
+      isAdmin=await chkAdmin();
+      maintBypass=false;banned=null;await gate();
+      await cloudLogin(raw,isNew).catch(()=>{});
+      ok=!blocked();
+    }
   }catch(e){fb=null;LS.del('ai:fbauth');bad(e.name==='TypeError'?'Keine Verbindung zum Konto-Server. Prüfe dein Internet.':(e.message||'Anmeldung nicht möglich.'))}
   b.disabled=false;b.textContent=lbl();
   if(!ok)return;
   user=u;dname=raw;LS.set('ai:session',u);$('#lerr').textContent='';
   $('#login').classList.add('go');sp=RM?0:48;
-  setTimeout(()=>{start();$('#login').hidden=true;run=false;$('#login').classList.remove('go');sp=RM?0:.7;$('#app').classList.add('in');$('#login').classList.add('fast');if(!LS.get('ai:seen:'+user)){LS.set('ai:seen:'+user,1);welcome()}},RM?200:1250);
+  setTimeout(()=>{start();$('#login').hidden=true;run=false;$('#login').classList.remove('go');sp=RM?0:.7;$('#app').classList.add('in');$('#login').classList.add('fast');if(!LS.get('ai:seen:'+user)){LS.set('ai:seen:'+user,1);welcome()}if(localMode)setTimeout(()=>toast('Lokaler Modus: Die Online-Anmeldung ist noch nicht eingerichtet. Deine Chats bleiben auf diesem Gerät.'),2200)},RM?200:1250);
 }
 $('#t1').onclick=()=>setMode('in');$('#t2').onclick=()=>setMode('up');$('#bgo').onclick=go;$('#lp').oninput=strength;
 $('#eye').onclick=()=>{const t=$('#lp').type==='password';$('#lp').type=t?'text':'password';$('#eye').textContent=t?'Verbergen':'Zeigen'};
@@ -579,6 +624,8 @@ function send(text){
   let im=text.match(/^(?:\/?bild\s*:|male\s+(?:mir\s+)?|zeichne\s+(?:mir\s+)?)\s*(.+)$/i)||text.match(/^(?:(?:bitte|kannst du|könntest du|mir|erstelle?|erstell|generiere?|mach|male|zeichne)\s+)+(?:uns\s+)?(?:ein(?:e|en)?\s+)?(?:bild|foto|zeichnung|illustration)\s+(?:von|vom|mit|zu|über)\s+(.+?)[?.!]*$/i);
   if(im&&/\b(?:beschreib|erkl[äa]r|erz[äa]hl|find)\w*$/i.test(im[1]))im=null;
   if(!im&&!(um.th||um.files)){const ip=imgReq(text);if(ip)im=[0,ip]}
+  const qz=(!im&&!(um.th||um.files))?quizReq(text):null;
+  if(qz){push({r:'assistant',c:'Okay, ich stelle dir ein Quiz'+(qz.topic?' zum Thema „'+qz.topic+'“':'')+'.',tm:1,links:[{v:'q',l:'Quiz öffnen'}]});save();renderAll();openQuiz(qz.topic,true);return}
   if(im){push({r:'assistant',c:IMG_NO,tm:1,links:[{v:'b',l:'Bilder öffnen'}]});save();renderAll();return}
   save();ask();
 }
@@ -653,11 +700,11 @@ function toGem(hist){
   if(!out.length||out[0].role!=='user')out.unshift({role:'user',parts:[{text:'Hallo'}]});
   return{systemInstruction:{parts:[{text:sys?sys.content:''}]},contents:out};
 }
-async function gCall(hist,stream,web){
+async function gCall(hist,stream,web,mx){
   for(const m of GEM_MODELS){
-    const body=Object.assign(toGem(hist),{generationConfig:{maxOutputTokens:web?3000:MAXTOK}});
+    const body=Object.assign(toGem(hist),{generationConfig:{maxOutputTokens:web?3000:(mx||MAXTOK)}});
     if(web)body.tools=[{google_search:{}}];
-    const res=await fetchLog(GURL+m+(stream?':streamGenerateContent?alt=sse':':generateContent'),{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json','x-goog-api-key':GOOGLE_KEY},body:JSON.stringify(body)},true);
+    const res=await fetchLog(GURL+m+(stream?':streamGenerateContent?alt=sse':':generateContent'),{method:'POST',signal:ctl?ctl.signal:undefined,headers:{'Content-Type':'application/json','x-goog-api-key':GOOGLE_KEY},body:JSON.stringify(body)},true);
     if(res.ok)return res;
     if(res.status===404)continue;
     await chk(res,'google');
@@ -973,15 +1020,16 @@ $('#fi').onchange=async e=>{
 
 
 /* Ansichten, Kalender, Aktionen der AI */
-let cal=[],gal=[],vw='c';const VT={c:'',t:'Timer',k:'Kalender',b:'Bilder',g:'Geplant',v:'Videos',f:'Admin'};
+let cal=[],gal=[],vw='c';const VT={c:'',t:'Timer',k:'Kalender',b:'Bilder',g:'Geplant',v:'Videos',q:'Quiz',f:'Admin'};
 function show(v){
   vw=v;$('#msgs').hidden=$('.inp').hidden=v!=='c';
-  [['t','#vt'],['k','#vk'],['b','#vb'],['g','#vg'],['v','#vv'],['f','#vf']].forEach(([k,q])=>$(q).hidden=v!==k);
+  [['t','#vt'],['k','#vk'],['b','#vb'],['g','#vg'],['v','#vv'],['q','#vq'],['f','#vf']].forEach(([k,q])=>$(q).hidden=v!==k);
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   $('#ttl').textContent=v==='c'?(cur?cur.title:'Neuer Chat'):VT[v];
   if(v==='k'&&!$('#cd').value)$('#cd').value=new Date().toLocaleDateString('sv-SE');
   if(v==='b')renderGal();
   if(v==='f')renderAdmin();
+  if(v==='q')qInit();
   if(v==='c'){const m=$('#msgs');m.scrollTop=m.scrollHeight}
   $('#att').hidden=v!=='c';$('#disc').hidden=v!=='c';
   $('#side').classList.remove('open');
@@ -1076,7 +1124,7 @@ function renderUsage(){
 function setLock(l){
   if(l===locked)return;locked=l;
   if(l){if(dict)stopDict();if(V.on)vClose();phOrig=$('#in').placeholder}
-  ['#in','#bsend','#bmic','#bplus','#bwave','#bgen','#bp','#vin','#vplus'].forEach(q=>$(q).disabled=l);
+  ['#in','#bsend','#bmic','#bplus','#bwave','#bgen','#bp','#vin','#vplus','#qt','#qgo'].forEach(q=>$(q).disabled=l);
   $('#in').placeholder=l?'Limit angetreten. Schreiben ist erst nach dem Countdown wieder möglich.':phOrig;
 }
 function showLimit(retry,prov){
@@ -1126,6 +1174,104 @@ function renderFb(){
     const q=document.createElement('div');q.className='mu sm';q.style.marginTop='6px';q.textContent='Frage: '+e.q+' | Antwort: '+e.a;d.append(q);box.append(d)});
 }
 
+/* Quiz */
+const QTOP=['Mathe','Englisch','Deutsch','Biologie','Geschichte','Erdkunde','Physik','Chemie','Autos','Fußball','Tiere','Musik','Filme','Spiele'];
+let Q=null,qBusy=false;
+const qkey=()=>'ai:quiz:'+user;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+async function llmText(system,user,mx){
+  const hist=[{role:'system',content:system},{role:'user',content:user}];
+  const pv=cfg.prov||'groq';let prov=(pv==='google'&&GOOGLE_KEY)?'google':'groq';const auto=pv==='auto'&&!!GOOGLE_KEY;let alt='';
+  const one=async p=>{
+    if(p==='google'){const res=await gCall(hist,false,false,mx),j=await res.json();return gText((j.candidates||[])[0])}
+    const res=await fetchLog(APIURL,{method:'POST',headers:HDR(),body:JSON.stringify({model:alt||cfg.model,messages:hist,stream:false,max_completion_tokens:mx,reasoning_effort:'low'})});
+    await chk(res,'groq');const j=await res.json();return(j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||'';
+  };
+  for(let n=0;n<4;n++){
+    try{return await one(prov)}
+    catch(e){
+      if(e.limit&&prov==='groq'&&!alt){alt=cfg.model==='openai/gpt-oss-120b'?'openai/gpt-oss-20b':'openai/gpt-oss-120b';continue}
+      if(e.limit&&auto&&prov==='groq'){prov='google';continue}
+      if(!e.limit&&prov==='google'){prov='groq';continue}
+      throw e;
+    }
+  }
+  throw new Error('Das hat nicht geklappt.');
+}
+function parseQuiz(t){
+  const i=t.indexOf('{'),j=t.lastIndexOf('}');if(i<0||j<i)throw new Error('kein JSON');
+  const o=JSON.parse(t.slice(i,j+1));
+  const qs=(o.questions||[]).map(x=>{
+    if(!x||typeof x.q!=='string'||!Array.isArray(x.options)||x.options.length<2)return null;
+    const opts=x.options.slice(0,4).map(String);let a=x.answer;if(typeof a==='string'&&/^[A-Da-d]$/.test(a.trim()))a=a.trim().toUpperCase().charCodeAt(0)-65;a=parseInt(a);
+    if(!(a>=0&&a<opts.length))return null;const right=opts[a],sh=shuf(opts);
+    return{q:x.q,o:sh,a:sh.indexOf(right),e:typeof x.explain==='string'?x.explain:''};
+  }).filter(Boolean);
+  if(qs.length<2)throw new Error('zu wenige Fragen');
+  return qs;
+}
+async function quizMake(topic,n,diff,kl){
+  const sys='Du bist ein freundlicher Lehrer und Quizmaster. Du antwortest ausschließlich mit gültigem JSON.';
+  const usr='Erstelle ein Quiz zum Thema „'+topic+'“ mit genau '+n+' Fragen. Schwierigkeit: '+({easy:'leicht',mid:'mittel',hard:'schwer'}[diff]||'mittel')+'.'+(kl?' Für Klasse '+kl+'.':'')+' Jede Frage hat genau 4 Antwortmöglichkeiten, genau eine ist richtig. Die Fragen sind abwechslungsreich und der Stoff stimmt (bei Mathe rechne sorgfältig nach). Zu jeder Frage gibst du eine kurze, verständliche Erklärung. Antworte nur mit JSON in diesem Format, ohne Text davor oder danach: {"title":"Titel","questions":[{"q":"Frage","options":["A","B","C","D"],"answer":0,"explain":"Erklärung"}]}. Das Feld answer ist die Nummer (0 bis 3) der richtigen Antwort. Antworte auf Deutsch.';
+  for(let t=0;t<2;t++){try{return parseQuiz(await llmText(sys,usr,3500))}catch(e){if(e.limit||t)throw e}}
+}
+function qInit(){
+  const b=$('#qch');if(!b.children.length)QTOP.forEach(t=>{const c=nd('button','chip',t);c.onclick=()=>{$('#qt').value=t;[...b.children].forEach(x=>x.classList.toggle('on',x===c))};b.append(c)});
+  const h=LS.get(qkey(),[]);$('#qhist').textContent=h.length?'Zuletzt: '+h.slice(0,4).map(x=>x.topic+' '+x.s+'/'+x.n).join(' · '):'';
+}
+function qSet(){$('#qset').hidden=false;$('#qplay').hidden=true;$('#qend').hidden=true;qInit()}
+async function qGo(topic){
+  if(qBusy)return;if(limitUntil>Date.now()){toast('Das Limit ist noch nicht zurückgesetzt.');return}
+  topic=(topic||$('#qt').value).trim();if(!topic){toast('Schreib zuerst ein Thema oder tippe eines an.');return}
+  const n=+(cfg.qn||5),diff=cfg.qd||'mid',kl=$('#qk').value.trim(),b=$('#qgo');
+  qBusy=true;b.disabled=true;b.textContent='Quiz wird erstellt …';
+  try{const qs=await quizMake(topic,n,diff,kl);Q={qs,i:0,score:0,wrong:[],topic,n,diff,kl,done:false};qShow()}
+  catch(e){if(e.limit){LS.set('ai:limpend:'+user,1);showLimit(e.retry,e.prov)}else toast('Das Quiz konnte nicht erstellt werden. Versuche es noch einmal.')}
+  qBusy=false;b.disabled=false;b.textContent='Quiz starten';
+}
+function qShow(){
+  $('#qset').hidden=true;$('#qend').hidden=true;$('#qplay').hidden=false;
+  const q=Q.qs[Q.i];$('#qpg').textContent='Frage '+(Q.i+1)+' von '+Q.qs.length;$('#qsc').textContent=Q.score+' Punkte';$('#qbi').style.width=(100*Q.i/Q.qs.length)+'%';
+  $('#qq').textContent=q.q;const o=$('#qo');o.innerHTML='';$('#qex').hidden=true;$('#qnext').hidden=true;Q.done=false;
+  q.o.forEach((t,k)=>{const b=nd('button','qopt');b.append(nd('span','ql',String.fromCharCode(65+k)),nd('span','qx',t));b.onclick=()=>qPick(k);o.append(b)});
+}
+function qPick(k){
+  if(!Q||Q.done)return;Q.done=true;const q=Q.qs[Q.i],ok=k===q.a;
+  [...$('#qo').children].forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add('good');else if(i===k)b.classList.add('bad');else b.classList.add('dim')});
+  if(ok)Q.score++;else Q.wrong.push(q);
+  const ex=$('#qex');ex.hidden=false;ex.className='qex '+(ok?'good':'bad');ex.innerHTML='';ex.append(nd('b','',ok?'Richtig! ':'Leider falsch. '),nd('span','',(q.e||'')+(ok?'':' Richtig ist: '+q.o[q.a]+'.')));
+  $('#qsc').textContent=Q.score+' Punkte';$('#qbi').style.width=(100*(Q.i+1)/Q.qs.length)+'%';
+  $('#qnext').hidden=false;$('#qnext').textContent=Q.i+1>=Q.qs.length?'Ergebnis ansehen':'Weiter';
+}
+function qNext(){Q.i++;if(Q.i>=Q.qs.length)qEnd();else qShow()}
+function qEnd(){
+  $('#qplay').hidden=true;$('#qend').hidden=false;const n=Q.qs.length,p=Math.round(100*Q.score/n);
+  $('#qring').style.setProperty('--p',p);$('#qrn').textContent=Q.score+' / '+n;
+  $('#qrm').textContent=p===100?'Perfekt! Du bist ein Profi.':p>=80?'Super gemacht!':p>=50?'Gut, da geht noch mehr.':'Bleib dran, üben hilft!';
+  $('#qrw').hidden=!Q.wrong.length;
+  const h=LS.get(qkey(),[]);h.unshift({t:Date.now(),topic:Q.topic,s:Q.score,n});LS.set(qkey(),h.slice(0,10));
+}
+$('#qgo').onclick=()=>qGo();$('#qnext').onclick=qNext;$('#qquit').onclick=qSet;$('#qrn2').onclick=qSet;
+$('#qra').onclick=()=>{if(Q)qGo(Q.topic)};
+$('#qrw').onclick=()=>{
+  if(!Q||!Q.wrong.length)return;
+  const qs=shuf(Q.wrong).map(x=>{const o=shuf(x.o.map((t,i)=>({t,r:i===x.a})));return{q:x.q,e:x.e,o:o.map(z=>z.t),a:o.findIndex(z=>z.r)}});
+  Q=Object.assign({},Q,{qs,i:0,score:0,wrong:[],done:false});qShow();
+};
+document.addEventListener('keydown',e=>{
+  if(vw!=='q'||$('#qplay').hidden||!Q||/INPUT|TEXTAREA/.test((e.target||{}).tagName||''))return;
+  const k={'1':0,'2':1,'3':2,'4':3,a:0,b:1,c:2,d:3}[String(e.key).toLowerCase()];
+  if(k!=null){if(!Q.done&&Q.qs[Q.i].o[k]!=null)qPick(k)}else if((e.key==='Enter'||e.key===' ')&&Q.done&&!$('#qnext').hidden){e.preventDefault();qNext()}
+});
+function quizReq(t){
+  if(!/quiz/i.test(t)||/^(?:wie|was|warum|wieso|weshalb|wo|wann|welche[rsmn]?|wer)(?![\p{L}])/iu.test(t))return null;
+  const m=t.match(/(?<![\p{L}])(?:über|ueber|zu|zum|zur|rund um|in|im|von)\s+(.+?)[?.!]*$/iu);
+  let topic=m?m[1].replace(/^(?:dem\s+)?thema\s+/i,'').replace(/\s+(?:machen|erstellen|starten|stellen|spielen)$/iu,'').trim():'';
+  if(!topic)topic=t.replace(/(?<![\p{L}])(?:bitte|ich|wir|du|dir|mir|uns|mal|gern|gerne|jetzt|noch|kann|kannst|könntest|will|möchte|hätte|habe|brauche|ein|eine|einen|mach\p{L}*|erstell\p{L}*|stell\p{L}*|start\p{L}*|gib|spiel\p{L}*|quiz\p{L}*|über|zum|zu)(?![\p{L}])/giu,' ').replace(/[?!.]+/g,' ').replace(/\s+/g,' ').trim();
+  return{topic:topic.slice(0,60)};
+}
+function openQuiz(topic,auto){show('q');$('#qt').value=topic||'';if(auto&&topic)qGo(topic)}
+
 /* Bedienung */
 $('#bout').onclick=logout;$('#bnew').onclick=()=>{if(!busy)newChat()};$('#q').oninput=renderList;
 const isM=()=>matchMedia('(max-width:760px)').matches;
@@ -1147,7 +1293,7 @@ function initCtrls(){
   mkSeg($('#eff'),[['low','Leicht'],['medium','Mittel'],['high','Hoch']],'effort');
   mkSeg($('#slen'),[['short','Kurz'],['normal','Normal'],['long','Ausführlich']],'len');
   mkSeg($('#stone'),[['friendly','Freundlich'],['formal','Sachlich'],['casual','Locker']],'tone');
-  mkSeg($('#sprov'),[['groq','Groq'],['google','Google'],['auto','Automatisch']],'prov');provHint();$('#sprov').addEventListener('click',()=>setTimeout(provHint,0));mkSeg($('#svg'),[['f','Weiblich'],['m','Männlich']],'vgender');mkSeg($('#sweb'),[['auto','An'],['off','Aus']],'web');mkSeg($('#sspk'),[['off','Aus'],['on','An']],'speak');fillVoices();$('#cm').value=cfg.model;$('#cs').value=cfg.extra||'';
+  mkSeg($('#qd'),[['easy','Leicht'],['mid','Mittel'],['hard','Schwer']],'qd');mkSeg($('#qn'),[['5','5 Fragen'],['10','10 Fragen']],'qn');mkSeg($('#sprov'),[['groq','Groq'],['google','Google'],['auto','Automatisch']],'prov');provHint();$('#sprov').addEventListener('click',()=>setTimeout(provHint,0));mkSeg($('#svg'),[['f','Weiblich'],['m','Männlich']],'vgender');mkSeg($('#sweb'),[['auto','An'],['off','Aus']],'web');mkSeg($('#sspk'),[['off','Aus'],['on','An']],'speak');fillVoices();$('#cm').value=cfg.model;$('#cs').value=cfg.extra||'';
 }
 $('#cm').onchange=()=>{cfg.model=$('#cm').value;saveCfg()};
 $('#cs').oninput=()=>{cfg.extra=$('#cs').value;saveCfg()};
@@ -1316,7 +1462,7 @@ function showUp(from,to,notes){
 
 /* Start */
 const ss=LS.get('ai:session',null),fbs=LS.get('ai:fbauth',null);
-if(ss&&fbs&&fbs.uid){fb=fbs;user=ss;dname=fbs.dn||ss;$('#login').hidden=true;run=false;start();restoreCloud()}else{size();frame()}
+if(ss&&fbs&&fbs.uid){fb=fbs;user=ss;dname=fbs.dn||ss;$('#login').hidden=true;run=false;start();restoreCloud()}else if(ss&&LS.get('ai:users',{})[ss]){user=ss;dname=ss;$('#login').hidden=true;run=false;start()}else{size();frame()}
 gate();setInterval(gate,30000);
 (function(){
   const last=LS.get('ai:ver',null),u=LS.get('ai:upg',null);LS.del('ai:upg');
